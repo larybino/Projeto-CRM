@@ -11,6 +11,7 @@ import OportunidadeService from "../service/OportunidadeService";
 import ClientesService from "../service/ClienteService";
 import { InputNumber } from "primereact/inputnumber";
 import { Calendar } from "primereact/calendar";
+import { estagioLabels, formatData, formatMoeda } from "../utils/funcoes";
 
 const Oportunidade = () => {
   const [oportunidades, setOportunidades] = useState([]);
@@ -27,11 +28,6 @@ const Oportunidade = () => {
   const [dialogVisible, setDialogVisible] = useState(false);
   const [isEdit, setIsEdit] = useState(false);
   const [loading, setLoading] = useState(true);
-  const estagioLabels = {
-    NOVO: "Novo",
-    EM_ANDAMENTO: "Em Andamento",
-    FECHADO: "Fechado",
-  };
   const toast = useRef(null);
 
   const oportunidadeService = new OportunidadeService("/oportunidades");
@@ -182,25 +178,12 @@ const Oportunidade = () => {
     </div>
   );
 
-  const formatDate = (value) => {
-    if (!value) return "";
-    const date = new Date(value);
-    return new Intl.DateTimeFormat("pt-BR").format(date);
-  };
-
-  const formatCurrency = (value) => {
-    return value.toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL",
-    });
-  };
-
   return (
     <div className="p-grid p-justify-center">
       <Toast ref={toast} />
       <ConfirmDialog acceptLabel="Sim" rejectLabel="Não" />
 
-      <div style={{ display: "flex", gap: "1rem", marginBottom: "1rem" }}>
+      <div style={{ display: "flex", gap: "1rem", margin: "1rem", marginTop:"1rem" }}>
         <Button
           label="Nova Oportunidade"
           icon="pi pi-plus"
@@ -225,7 +208,7 @@ const Oportunidade = () => {
         <Column
           field="valor"
           header="Valor"
-          body={(rowData) => formatCurrency(rowData.valor)}
+          body={(rowData) => formatMoeda(rowData.valor)}
         ></Column>{" "}
         <Column
           field="estagio"
@@ -235,7 +218,7 @@ const Oportunidade = () => {
         <Column
           field="dataPrevistaFechamento"
           header="Data Prevista Fechamento"
-          body={(rowData) => formatDate(rowData.dataPrevistaFechamento)}
+          body={(rowData) => formatData(rowData.dataPrevistaFechamento)}
         ></Column>
         <Column
           field="cliente.nome"

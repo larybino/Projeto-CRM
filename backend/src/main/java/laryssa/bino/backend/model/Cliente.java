@@ -7,7 +7,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.Size;
 import laryssa.bino.backend.model.enums.Status;
 import lombok.Data;
 
@@ -20,7 +19,6 @@ public class Cliente {
     private Long id;
     private String nome;
     private String email;
-    @Size(min = 10, max = 11, message = "O telefone deve ter entre 10 e 11 dígitos")
     private String telefone;
     private String empresa;
     @Enumerated(EnumType.STRING)

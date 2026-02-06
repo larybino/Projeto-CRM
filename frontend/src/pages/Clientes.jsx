@@ -4,10 +4,12 @@ import { Column } from "primereact/column";
 import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog";
 import { InputText } from "primereact/inputtext";
+import { InputMask } from "primereact/inputmask";
 import { Dropdown } from "primereact/dropdown";
 import { Toast } from "primereact/toast";
 import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
 import ClientesService from "../service/ClienteService";
+import { formatTelefone } from "../utils/funcoes";
 
 const Clientes = () => {
   const [clientes, setClientes] = useState([]);
@@ -22,6 +24,10 @@ const Clientes = () => {
   const [dialogVisible, setDialogVisible] = useState(false);
   const [isEdit, setIsEdit] = useState(false);
   const [loading, setLoading] = useState(true);
+  const statusLabels = {
+    ATIVO: "Ativo",
+    INATIVO: "Inativo",
+  };
   const toast = useRef(null);
 
   const clientesService = new ClientesService("/clientes");
@@ -170,7 +176,7 @@ const Clientes = () => {
       <Toast ref={toast} />
       <ConfirmDialog acceptLabel="Sim" rejectLabel="Não" />
 
-      <div style={{ display: "flex", gap: "1rem", marginBottom: "1rem" }}>
+      <div style={{ display: "flex", gap: "1rem", margin: "1rem", marginTop:"1rem" }}>
         <Button
           label="Novo Cliente"
           icon="pi pi-plus"
@@ -192,8 +198,16 @@ const Clientes = () => {
       <DataTable value={filteredClientes} paginator rows={10}>
         <Column field="nome" header="Nome"></Column>
         <Column field="email" header="Email"></Column>
-        <Column field="telefone" header="Telefone"></Column>
-        <Column field="status" header="Status"></Column>
+        <Column
+          field="telefone"
+          header="Telefone"
+          body={(rowData) => formatTelefone(rowData.telefone)}
+        />
+        <Column
+          field="status"
+          header="Status"
+          body={(rowData) => statusLabels[rowData.status] || rowData.status}
+        ></Column>
         <Column field="empresa" header="Empresa"></Column>
         <Column body={actionBodyTemplate} header="Ações"></Column>
       </DataTable>
@@ -230,12 +244,12 @@ const Clientes = () => {
             </div>
             <div className="p-col-12 p-md-6">
               <label htmlFor="telefone">Telefone</label>
-              <InputText
+              <InputMask
                 id="telefone"
+                mask="(99) 99999-9999"
                 value={cliente.telefone}
-                onChange={(e) =>
-                  setCliente({ ...cliente, telefone: e.target.value })
-                }
+                onChange={(e) => setCliente({ ...cliente, telefone: e.value })}
+                placeholder="(45) 99999-8888"
               />
             </div>
             <div className="p-col-12 p-md-6">
