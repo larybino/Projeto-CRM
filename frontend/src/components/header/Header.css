@@ -1,0 +1,43 @@
+.header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0.5rem 1rem;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.p-menubar {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.p-menubar .p-menuitem-link {
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    font-weight: 500;
+    color: #374151;
+    transition: all 0.2s ease;
+}
+
+.p-menubar .p-menuitem-icon {
+    margin-right: 0.5rem;
+    font-size: 1rem;
+    color: #00ff22;
+}
+
+.p-menubar .p-menuitem-link:hover {
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+.p-menubar .p-menuitem-active > .p-menuitem-link {
+    background-color: #00ff22;
+    color: white;
+}
+
+.p-menubar .p-menuitem-active > .p-menuitem-link .p-menuitem-icon {
+    color: white;
+}
