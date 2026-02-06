@@ -1,6 +1,8 @@
 package laryssa.bino.backend.model;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -21,5 +23,6 @@ public class Cliente {
     @Size(min = 10, max = 11, message = "O telefone deve ter entre 10 e 11 dígitos")
     private String telefone;
     private String empresa;
-    private Status status= Status.ATIVO;
+    @Enumerated(EnumType.STRING)
+    private Status status = Status.ATIVO;
 }
