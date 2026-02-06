@@ -10,7 +10,7 @@ import { ConfirmDialog, confirmDialog } from "primereact/confirmdialog";
 import ClientesService from "../service/ClienteService";
 
 const Clientes = () => {
-  const [Clientes, setClientes] = useState([]);
+  const [clientes, setClientes] = useState([]);
   const [cliente, setCliente] = useState({
     nome: "",
     email: "",
@@ -18,6 +18,7 @@ const Clientes = () => {
     empresa: "",
     status: "",
   });
+  const [statusFilter, setStatusFilter] = useState(null);
   const [dialogVisible, setDialogVisible] = useState(false);
   const [isEdit, setIsEdit] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -45,6 +46,10 @@ const Clientes = () => {
     }
   };
 
+  const filteredClientes = clientes.filter((cliente) => {
+    const matchesStatus = statusFilter ? cliente.status === statusFilter : true;
+    return matchesStatus;
+  });
   const openNew = () => {
     setCliente({
       nome: "",
@@ -165,14 +170,26 @@ const Clientes = () => {
       <Toast ref={toast} />
       <ConfirmDialog acceptLabel="Sim" rejectLabel="Não" />
 
-      <Button
-        label="Novo Cliente"
-        icon="pi pi-plus"
-        className="p-button-success"
-        onClick={openNew}
-      />
+      <div style={{ display: "flex", gap: "1rem", marginBottom: "1rem" }}>
+        <Button
+          label="Novo Cliente"
+          icon="pi pi-plus"
+          className="p-button-success"
+          onClick={openNew}
+        />
 
-      <DataTable value={Clientes} paginator rows={10}>
+        <Dropdown
+          value={statusFilter}
+          options={[
+            { label: "Ativo", value: "ATIVO" },
+            { label: "Inativo", value: "INATIVO" },
+          ]}
+          onChange={(e) => setStatusFilter(e.value)}
+          placeholder="Selecione um status"
+        />
+      </div>
+
+      <DataTable value={filteredClientes} paginator rows={10}>
         <Column field="nome" header="Nome"></Column>
         <Column field="email" header="Email"></Column>
         <Column field="telefone" header="Telefone"></Column>
