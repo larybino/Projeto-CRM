@@ -17,6 +17,11 @@ const Header = () => {
             icon: "pi pi-users",
             command: () => navigate("/clientes"),
         },
+        {
+            label: "Oportunidades",
+            icon: "pi pi-briefcase",
+            command: () => navigate("/oportunidades"),
+        },
     ];
 
     return (

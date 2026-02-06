@@ -4,6 +4,7 @@ import Footer from "./components/footer/Footer";
 import "./App.css";
 import Clientes from "./pages/Clientes";
 import Home from "./pages/Home";
+import Oportunidade from "./pages/Oportunidade";
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/clientes" element={<Clientes />} />
+        <Route path="/oportunidades" element={<Oportunidade />} />
       </Routes>
       <Footer />
     </BrowserRouter>
